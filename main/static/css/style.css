@@ -1,0 +1,748 @@
+:root{
+    --white:#ffffff;
+}
+
+
+
+*{
+    margin:0; padding:0;
+    box-sizing: border-box;
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+    outline: none; border: none;
+    text-decoration: none;
+    text-transform: capitalize;
+    transition: .2s linear;
+}
+
+html{
+    font-size: 62.5%;
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+    overflow-x: hidden;
+}
+
+section{
+    padding: 2rem 9%;
+
+}
+
+header{
+    position: fixed;
+    top:0; left:0; right:0;
+    background: #fff;
+    padding:2rem 9%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between; 
+    z-index: 1000;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+
+header .logo{
+    font-size: 2rem;  /* Daha böyük */
+    font-weight: normal;  /* Lobster artıq bold-dur */
+    color: #130f40;
+    font-family: 'Lobster', cursive;
+
+}
+
+header .logo span{
+    color: rgb(149, 7, 7);
+}
+header .navbar a {
+    font-size: 1rem;
+    padding:0 1.5rem;
+    color: #000;
+} 
+header .navbar a:hover{
+    color: red;
+}
+header .icons a{
+    font-size: 2rem;
+    color: #000;
+    margin-left: 1rem;
+}
+header .icons a:hover{
+    color: red;
+}
+
+
+
+.categories-title {
+  margin-top: 10rem; /* header aşağısına ensin */
+  padding-left: 9%;
+}
+
+.categories-title h1 {
+  font-size: 5rem;  /* Daha böyük */
+    font-weight: normal;  /* Lobster artıq bold-dur */
+    color: #000;
+    font-family: 'Lobster', cursive;
+}
+
+
+
+.categories-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 4rem;
+  padding: 0 3%;   /* əlavə et: soldan və sağdan boşluq */
+}
+
+
+.categories-header h2 {
+  font-size: 3rem;
+  font-weight: 700;
+  color: #000;
+  margin-left: 9%;   /* sadəcə bu sətri əlavə et */
+}
+
+
+/* View All düyməsi */
+.view-all-btn {
+  font-size: 1.4rem;
+  color: #000;
+  border: none;
+  padding: 1rem 2rem;
+  border-radius: 12px;
+  background: #e9f0ff;
+  transition: 0.3s ease;
+  margin-right: 10rem;
+}
+
+
+/* Hover effekti */
+.view-all-btn:hover {
+  background: #000;
+  color: #fff;
+}
+
+
+
+
+
+
+
+.categories {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 2.5rem;
+}
+
+
+.category-box {
+  background: #fff;
+  border-radius: 20px;
+  width: 150px;
+  text-align: center;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+  padding: 1.5rem;
+  transition: all 0.3s ease;
+}
+
+.category-box:hover {
+  transform: translateY(-5px);
+}
+
+
+.category-box img {
+  width: 100%;
+  height: 100px;
+  object-fit: contain;
+  margin-bottom: 1rem;
+}
+
+.category-box h3 {
+  font-size: 1.5rem;
+  color: #222;
+  font-weight: 600;
+}
+
+/* Mobil uyğunlaşdırma */
+@media (max-width: 900px) {
+  .categories {
+    justify-content: center;
+  }
+  .category-box {
+    width: 130px;
+    height: auto;
+  }
+  .category-box img {
+    height: 80px;
+  }
+}
+
+
+
+.category-box {
+  position: relative;
+  overflow: hidden;
+}
+
+/* hər kartın altına rəngli gradient kölgə */
+.category-box::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 60%;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.08), transparent);
+  transition: 0.3s ease;
+  z-index: 0;
+}
+
+.category-box:hover::after {
+  height: 80%;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.12), transparent);
+}
+
+/* fərqli kartlara fərqli rəng kölgəsi */
+.category-box:nth-child(1)::after { background: linear-gradient(to top, rgba(255, 221, 148, 0.3), transparent); } /* Breakfast - açıq sarı */
+.category-box:nth-child(2)::after { background: linear-gradient(to top, rgba(142, 233, 152, 0.3), transparent); } /* Vegan - yaşıl */
+.category-box:nth-child(3)::after { background: linear-gradient(to top, rgba(255, 110, 110, 0.3), transparent); } /* Meat - qırmızı */
+.category-box:nth-child(4)::after { background: linear-gradient(to top, rgba(255, 200, 150, 0.3), transparent); } /* Dessert - krem */
+.category-box:nth-child(5)::after { background: linear-gradient(to top, rgba(255, 234, 150, 0.3), transparent); } /* Lunch - sarı */
+.category-box:nth-child(6)::after { background: linear-gradient(to top, rgba(200, 160, 255, 0.3), transparent); } /* Chocolate - bənövşəyi */
+
+
+
+
+.recipe-title {
+  text-align: center;
+  margin-top: 3rem;
+  padding: 0 5%;
+}
+
+.recipe-title h2 {
+  font-family: 'Inter', sans-serif;
+  font-size: 2.4rem;   /* əvvəl 3.2rem idi – indi daha zərif oldu */
+  font-weight: 600;
+  color: #000;
+  margin-bottom: 0.8rem;
+}
+
+.recipe-title p {
+  font-family: 'Inter', sans-serif;
+  font-size: 1rem;   /* əvvəl 1.6rem idi */
+  color: #666;
+  max-width: 520px;
+  margin: 0 auto;
+  line-height: 1.5;
+}
+
+
+
+
+
+/* Kateqoriyalar fonu üçün */
+.categories-section {
+  background-color: #fafafa;  /* açıq boz fondur */
+  border-radius: 24px;
+  padding: 5rem 7%;
+  margin-top: 10rem;          /* headerdən aşağı */
+  margin-bottom: 6rem; 
+  text-align: center;       /* recipes hissəsinə qədər məsafə */
+}
+
+
+
+
+
+
+section {
+  padding: 2rem 9%;
+  margin: 0;
+}
+
+
+.recipes {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr); /* 3 sütun sabit */
+  gap: 3rem; /* kartlar arası məsafə */
+  padding: 4rem 9%;
+  justify-items: center; /* kartları ortalayır */
+}
+
+
+.recipe-card {
+  width: 100%;
+  max-width: 350px; /* kart eni */
+  background: #e3f6f6;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+@media (max-width: 1000px) {
+  .recipes {
+    grid-template-columns: repeat(2, 1fr); /* planşetdə 2 sütun */
+  }
+}
+
+@media (max-width: 600px) {
+  .recipes {
+    grid-template-columns: 1fr; /* telefonda 1 sütun */
+  }
+}
+
+
+.recipe-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 6px 14px rgba(0,0,0,0.12);
+}
+
+.recipe-card img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
+
+.recipe-card h3 {
+  font-family: 'Inter', sans-serif;
+  font-size: 1.6rem;
+  font-weight: 600;
+  color: #000;
+  padding: 1.2rem;
+  line-height: 1.4;
+}
+
+.recipe-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 1.2rem 1.5rem;
+  color: #666;
+  font-size: 1.3rem;
+}
+
+.recipe-info i {
+  margin-right: 6px;
+  color: #999;
+}
+
+
+.special-card {
+  position: relative;
+  background: linear-gradient(135deg, #318d54, #1f6339);
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  text-align: center;
+  padding: 2rem;
+  height: 320px;
+  border-radius: 20px;
+  overflow: hidden;
+}
+.special-card {
+  position: relative;
+  background: radial-gradient(circle at center, #2e7c57 0%, #1b5a3c 100%);
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  text-align: center;
+  padding: 2rem;
+  height: 320px;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+/* 🌟 Arxadan çıxan ağ xətlər */
+/* 🌟 Arxadan çıxan ağ xətlər (boşqabdan parlaq çıxır, kənara şəffaflaşır) */
+.special-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-conic-gradient(
+    from 0deg,
+    rgba(255, 255, 255, 0.18) 0deg,
+    rgba(255, 255, 255, 0.18) 2deg,
+    transparent 2deg,
+    transparent 10deg
+  );
+  mask-image: radial-gradient(circle at center, black 30%, transparent 90%);
+  -webkit-mask-image: radial-gradient(circle at center, black 30%, transparent 90%);
+  z-index: 0;
+}
+
+
+/* 🍽️ Şəkil */
+.special-card .center-img {
+  position: relative;
+  z-index: 1;
+}
+
+.special-card .center-img img {
+  width: 160px;
+  height: auto;
+  border-radius: 50%;
+}
+
+/* ✨ Yazı (əyrilik və font) */
+.special-card .healthy-title {
+  position: relative;
+  font-family: 'Lobster', cursive;
+  font-style: italic;
+  font-size: 2.2rem;
+  font-weight: 400;
+  color: #fff;
+  margin-top: 1rem;
+  z-index: 2;
+}
+
+/* 🌿 Link (alt yazı) */
+.foodieland-link {
+  font-family: 'Inter', sans-serif;
+  font-size: 1.3rem;
+  color: #cde5d4;
+  text-align: center;
+  margin-top: 1rem;
+  z-index: 2;
+}
+
+
+.special-card .center-img {
+  position: absolute;
+  top: 60%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  opacity: 1; /* şəklin arxa fonda görünməsi */
+  z-index: 0;
+}
+
+
+.special-card .center-img img {
+  width: 180px;
+  height: auto;
+}
+
+/* Əyri, fərqli yazı */
+.special-card .healthy-title {
+  position: relative;
+  font-family: 'Lobster', cursive; /* Figma’dakı kimi dekorativ */
+  font-style: italic;
+  font-size: 2.2rem;
+  font-weight: 400;
+  color: #fff;
+  margin-top: -2rem;
+  z-index: 1;
+  top: -60%;
+}
+
+/* Info (ağ və alt hissədə) */
+.special-card .recipe-info {
+  color: #fff;
+  margin-top: 1.2rem;
+  font-size: 1.3rem;
+  z-index: 1;
+}
+
+.special-card .recipe-info i {
+  color: #fff;
+}
+
+
+.image-wrapper {
+  position: relative;
+  width: 100%;
+  height: 180px;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.image-wrapper img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  border-radius: 12px;
+}
+
+/* ❤️ Ürək ikonunun stili */
+.like-icon {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  font-size: 1.5rem;
+  color: #ffffff;
+  background: rgba(0, 0, 0, 0.4);
+  padding: 8px;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  z-index: 2;
+}
+
+/* Hover effekti */
+.like-icon:hover {
+  transform: scale(1.1);
+  background: rgba(163, 154, 154, 0.6);
+}
+
+/* Aktiv (narıncı) ürək */
+.like-icon.active {
+  color: #ff6b3d;
+  background: rgba(255, 255, 255, 0.9);
+}
+
+/* Passiv (ağ) ürək */
+.like-icon:not(.active) {
+  color: #ffffff;
+}
+
+
+/* 📩 Abunəlik bölməsi */
+.subscribe-section {
+  background: #e3f6f6; /* açıq mavi ton */
+  border-radius: 24px;
+  margin: 6rem 9%;
+  padding: 5rem 3rem;
+  position: relative;
+  overflow: hidden;
+  text-align: center;
+}
+
+.subscribe-container h2 {
+  font-size: 3.2rem;      /* 🔹 daha böyük başlıq */
+  font-weight: 700;
+  color: #000;
+  margin-bottom: 0.8rem;
+}
+
+.subscribe-container p {
+  font-size: 1.3rem;      /* 🔹 daha kiçik alt yazı */
+  color: #666;
+  max-width: 580px;
+  margin: 0 auto 2.5rem;
+  line-height: 1.5;
+}
+
+
+/* 💌 Form */
+.subscribe-form {
+  display: inline-flex;
+  align-items: center;
+  background: #fff;
+  border-radius: 50px;
+  overflow: hidden;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+}
+
+.subscribe-form input {
+  border: none;
+  padding: 1.2rem 1.8rem;
+  font-size: 1.5rem;
+  outline: none;
+  width: 280px;
+}
+
+.subscribe-form button {
+  background: #000;
+  color: #fff;
+  border: none;
+  padding: 1.2rem 2.4rem;
+  font-size: 1.5rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.subscribe-form button:hover {
+  background: #ff6b3d;
+}
+
+/* 🌿 Dekorativ şəkillər */
+.subscribe-decor {
+  position: absolute;
+  width: 180px;
+  height: auto;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.subscribe-decor.left {
+  bottom: -20%;
+  left: -40px;
+  width: 250px;   /* ölçünü artırmaq üçün sadəcə buranı dəyiş */
+  height: auto;   /* şəkil proporsional qalsın */
+}
+
+
+.subscribe-decor.right {
+  bottom: -30%;
+  right: -40px;
+  width: 250px;   /* ölçünü artırmaq üçün sadəcə buranı dəyiş */
+  height: auto; 
+}
+
+/* Mobil görünüş */
+@media (max-width: 768px) {
+  .subscribe-form {
+    flex-direction: column;
+    border-radius: 20px;
+  }
+  .subscribe-form input {
+    width: 100%;
+    border-radius: 20px 20px 0 0;
+  }
+  .subscribe-form button {
+    width: 100%;
+    border-radius: 0 0 20px 20px;
+  }
+}
+
+
+/* 🌿 FOOTER */
+footer {
+  background: #fff;
+  padding: 5rem 9%;
+  border-top: 1px solid #eee;
+  font-family: 'Inter', sans-serif;
+}
+
+/* Yuxarı hissə: logo + linklər */
+.footer-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  margin-bottom: 2rem;
+}
+
+.footer-left {
+  max-width: 300px;
+}
+
+.footer-logo {
+  font-family: 'Lobster', cursive;
+  font-size: 2rem;
+  color: #130f40;
+  margin-bottom: 1rem;
+}
+
+.footer-logo span {
+  color: rgb(149, 7, 7);
+}
+
+.footer-left p {
+  font-size: 1.2rem;   /* 🔹 bir az kiçik */
+  color: #666;         /* 🔹 bir ton açıq boz */
+  line-height: 1.4;    /* 🔹 sətir aralığı bir az azaldı */
+  max-width: 260px;    /* 🔹 çox geniş yayılmasın */
+}
+
+
+/* Menü linkləri */
+.footer-links {
+  list-style: none;
+  display: flex;
+  gap: 3rem;
+  flex-wrap: wrap;
+}
+
+.footer-links a {
+  font-size: 1.2rem;      /* 🔹 bir az balaca oldu */
+  color: #000;
+  text-decoration: none;
+  letter-spacing: 0.3px;  /* 🔹 hərflər arası bir az məsafə – daha zərif */
+  transition: color 0.3s ease;
+}
+
+
+.footer-links a:hover {
+  color: #ff6b3d;
+}
+
+/* Aşağı hissə: copyright + sosial ikonlar */
+
+.footer-bottom {
+  position: relative;
+  display: flex;
+  justify-content: flex-start; /* 🟢 əsas xətti sola qaytarırıq */
+  align-items: center;
+  border-top: 1px solid #eee;
+  padding-top: 1.5rem;
+}
+
+/* 🔹 Mərkəzdəki yazı tam ortada qalsın */
+.footer-bottom p {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 1.3rem;
+  color: #777;
+  margin: 0;
+  text-align: center;
+}
+
+/* 🔹 Sosial ikonlar sağda qalsın */
+.footer-socials {
+  margin-left: auto; /* 🔥 bu onları sağa itələyəcək */
+  display: flex;
+  align-items: center;
+}
+
+.footer-socials a {
+  font-size: 1.8rem;
+  color: #000;
+  margin-left: 1.5rem;
+  transition: color 0.3s ease;
+}
+
+.footer-socials a:hover {
+  color: #ff6b3d;
+}
+
+
+
+
+
+.footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid #eee;
+  padding-top: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.footer-bottom p {
+  font-size: 1.3rem;
+  color: #777;
+}
+
+.footer-socials a {
+  font-size: 1.8rem;
+  color: #000;
+  margin-left: 1.5rem;
+  transition: color 0.3s ease;
+}
+
+.footer-socials a:hover {
+  color: #ff6b3d;
+}
+
+/* Mobil üçün */
+@media (max-width: 768px) {
+  .footer-top {
+    flex-direction: column;
+    gap: 2rem;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    text-align: center;
+    gap: 1rem;
+  }
+
+  .footer-socials a {
+    margin: 0 0.8rem;
+  }
+}

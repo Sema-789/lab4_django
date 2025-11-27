@@ -1,0 +1,238 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fastfood-menu</title>
+    
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+  
+
+</head>
+<body>
+<header>
+    <a href="#" class="logo">Foodieland<span>.</span></a>
+    <nav class="navbar">
+        <a href="Home">Home</a>
+        <a href="Recipes">Recipes</a>
+        <a href="Blog">Blog</a>
+        <a href="Contact">Contact</a>
+        <a href="About us">About us</a>
+    </nav>
+    <div class="icons">
+        <a href="#"><i class="fab fa-facebook"></i></a>
+        <a href="#"><i class="fab fa-twitter"></i></a>
+        <a href="#"><i class="fab fa-instagram"></i></a>
+    </div>
+
+</header>
+<section class="categories-section">
+  <div class="categories-header">
+    <h2>Categories</h2>
+    <a href="#" class="view-all-btn">View All Categories</a>
+  </div>
+
+  <div class="categories">
+    <div class="category-box">
+      <img src="{% static 'img/breakfast.png' %}" alt="Breakfast">
+      <h3>Breakfast</h3>
+    </div>
+    <div class="category-box">
+      <img src="{% static 'img/vegan.png' %}" alt="Vegan">
+      <h3>Vegan</h3>
+    </div>
+    <div class="category-box">
+      <img src="{% static 'img/meat.png' %}" alt="Meat">
+      <h3>Meat</h3>
+    </div>
+    <div class="category-box">
+      <img src="{% static 'img/dessert.png' %}" alt="Dessert">
+      <h3>Dessert</h3>
+    </div>
+    <div class="category-box">
+      <img src="{% static 'img/lunch.png' %}" alt="Lunch">
+      <h3>Lunch</h3>
+    </div>
+    <div class="category-box">
+      <img src="{% static 'img/chocolate.png' %}" alt="Chocolate">
+      <h3>Chocolate</h3>
+    </div>
+  </div>
+</section>
+
+
+
+<section class="recipe-title">
+  <h2>Simple and tasty recipes</h2>
+  <p>Lorem ipsum dolor sit amet, consectetuipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqut enim ad minim </p>
+</section>
+
+
+<section class="recipes">
+  <!-- 1. Narıncı ❤️ -->
+  <div class="recipe-card">
+    <div class="image-wrapper">
+      <img src="{% static 'img/burger.png' %}" alt="Burger">
+      <div class="like-icon active"><i class="fa-solid fa-heart"></i></div>
+    </div>
+    <h3>Big and Juicy Wagyu Beef Cheeseburger</h3>
+    <div class="recipe-info">
+      <span><i class="far fa-clock"></i> 30 Minutes</span>
+      <span><i class="fas fa-utensils"></i> Snack</span>
+    </div>
+  </div>
+
+  <!-- 2. Ağ 🤍 -->
+  <div class="recipe-card">
+    <div class="image-wrapper">
+      <img src="{% static 'img/baliq.png' %}" alt="Salmon">
+      <div class="like-icon"><i class="fa-solid fa-heart"></i></div>
+    </div>
+    <h3>Fresh Lime Roasted Salmon with Ginger Sauce</h3>
+    <div class="recipe-info">
+      <span><i class="far fa-clock"></i> 30 Minutes</span>
+      <span><i class="fas fa-utensils"></i> Fish</span>
+    </div>
+  </div>
+
+  <!-- 3. Ağ 🤍 -->
+  <div class="recipe-card">
+    <div class="image-wrapper">
+      <img src="{% static 'img/vafl.png' %}" alt="Pancake">
+      <div class="like-icon"><i class="fa-solid fa-heart"></i></div>
+    </div>
+    <h3>Strawberry Oatmeal Pancake with Honey Syrup</h3>
+    <div class="recipe-info">
+      <span><i class="far fa-clock"></i> 30 Minutes</span>
+      <span><i class="fas fa-utensils"></i> Breakfast</span>
+    </div>
+  </div>
+
+  <!-- 4. Narıncı ❤️ -->
+  <div class="recipe-card">
+    <div class="image-wrapper">
+      <img src="{% static 'img/4.png' %}" alt="Salad">
+      <div class="like-icon active"><i class="fa-solid fa-heart"></i></div>
+    </div>
+    <h3>Fresh and Healthy Mixed Mayonnaise Salad</h3>
+    <div class="recipe-info">
+      <span><i class="far fa-clock"></i> 30 Minutes</span>
+      <span><i class="fas fa-utensils"></i> Healthy</span>
+    </div>
+  </div>
+
+  <!-- 5. Ağ 🤍 -->
+  <div class="recipe-card">
+    <div class="image-wrapper">
+      <img src="{% static 'img/5.png' %}" alt="Meatballs">
+      <div class="like-icon"><i class="fa-solid fa-heart"></i></div>
+    </div>
+    <h3>Chicken Meatballs with Cream Cheese</h3>
+    <div class="recipe-info">
+      <span><i class="far fa-clock"></i> 30 Minutes</span>
+      <span><i class="fas fa-utensils"></i> Meat</span>
+    </div>
+  </div>
+
+  <!-- 6. (yaşıl kart) -->
+  <div class="recipe-card special-card">
+    <div class="center-img">
+      <img src="{% static 'img/6.png' %}" alt="Healthy Food">
+    </div>
+    <h3 class="healthy-title">Don’t forget to eat healthy food</h3>
+    <p class="foodieland-link">www.foodieland.com</p>
+  </div>
+
+  <!-- 7. Narıncı ❤️ -->
+  <div class="recipe-card">
+    <div class="image-wrapper">
+      <img src="{% static 'img/7.png' %}" alt="Orange">
+      <div class="like-icon active"><i class="fa-solid fa-heart"></i></div>
+    </div>
+    <h3>Fruity Pancake with Orange & Blueberry</h3>
+    <div class="recipe-info">
+      <span><i class="far fa-clock"></i> 30 Minutes</span>
+      <span><i class="fas fa-utensils"></i> Sweet</span>
+    </div>
+  </div>
+
+  <!-- 8. Ağ 🤍 -->
+  <div class="recipe-card">
+    <div class="image-wrapper">
+      <img src="{% static 'img/8.png' %}" alt="Chicken">
+      <div class="like-icon"><i class="fa-solid fa-heart"></i></div>
+    </div>
+    <h3>The Best Easy One Pot Chicken and Rice</h3>
+    <div class="recipe-info">
+      <span><i class="far fa-clock"></i> 30 Minutes</span>
+      <span><i class="fas fa-utensils"></i> Snack</span>
+    </div>
+  </div>
+
+  <!-- 9. Ağ 🤍 -->
+  <div class="recipe-card">
+    <div class="image-wrapper">
+      <img src="{% static 'img/9.png' %}" alt="Creamy">
+      <div class="like-icon"><i class="fa-solid fa-heart"></i></div>
+    </div>
+    <h3>The Creamiest Creamy Chicken and Bacon Pasta</h3>
+    <div class="recipe-info">
+      <span><i class="far fa-clock"></i> 30 Minutes</span>
+      <span><i class="fas fa-utensils"></i> Noodles</span>
+    </div>
+  </div>
+</section>
+
+<script>
+document.querySelectorAll('.like-icon').forEach(icon => {
+  icon.addEventListener('click', () => {
+    icon.classList.toggle('active');
+  });
+});
+</script>
+
+
+<section class="subscribe-section">
+  <div class="subscribe-container">
+    <h2>Deliciousness to your inbox</h2>
+    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliquat enim ad minim.</p>
+
+    <form class="subscribe-form">
+      <input type="email" placeholder="Your email address..." required>
+      <button type="submit">Subscribe</button>
+    </form>
+
+    <img src="{% static 'img/terevez.png' %}" alt="Left Decoration" class="subscribe-decor left">
+    <img src="{% static 'img/qab.png' %}" alt="Right Decoration" class="subscribe-decor right">
+
+  </div>
+</section>
+
+<footer>
+  <div class="footer-top">
+    <div class="footer-left">
+      <h3 class="footer-logo">Foodieland<span>.</span></h3>
+      <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit,</p>
+    </div>
+
+    <ul class="footer-links">
+      <li><a href="#">Recipes</a></li>
+      <li><a href="#">Blog</a></li>
+      <li><a href="#">Contact</a></li>
+      <li><a href="#">About us</a></li>
+    </ul>
+  </div>
+
+  <div class="footer-bottom">
+    <p>© 2025 Flowbase. Powered by Sema</p>
+    <div class="footer-socials">
+      <a href="#"><i class="fab fa-facebook"></i></a>
+      <a href="#"><i class="fab fa-twitter"></i></a>
+      <a href="#"><i class="fab fa-instagram"></i></a>
+    </div>
+  </div>
+</footer>
